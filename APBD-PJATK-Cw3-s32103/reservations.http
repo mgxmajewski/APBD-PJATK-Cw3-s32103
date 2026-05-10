@@ -1,43 +1,43 @@
-### Base URL
+# Testy e2e - Rezerwacje (ReservationsController)
 @baseUrl = http://localhost:5279
 
-### GET all reservations
+### Pobierz wszystkie rezerwacje
 GET {{baseUrl}}/api/reservations
 Accept: application/json
 
 ###
 
-### GET reservations – filter by status
+### Filtruj rezerwacje po statusie
 GET {{baseUrl}}/api/reservations?status=confirmed
 Accept: application/json
 
 ###
 
-### GET reservations – filter by roomId
+### Filtruj rezerwacje po sali
 GET {{baseUrl}}/api/reservations?roomId=1
 Accept: application/json
 
 ###
 
-### GET reservations – filter by roomId + status
+### Filtruj rezerwacje po sali i statusie jednocześnie
 GET {{baseUrl}}/api/reservations?roomId=2&status=planned
 Accept: application/json
 
 ###
 
-### GET single reservation by id – 200 OK
+### Pobierz rezerwację po ID - istnieje (200)
 GET {{baseUrl}}/api/reservations/1
 Accept: application/json
 
 ###
 
-### GET single reservation by id – 404 Not Found
+### Pobierz rezerwację po ID - nie istnieje (404)
 GET {{baseUrl}}/api/reservations/999
 Accept: application/json
 
 ###
 
-### POST create reservation – 201 Created (valid)
+### Utwórz rezerwację - dane poprawne (201)
 POST {{baseUrl}}/api/reservations
 Content-Type: application/json
 
@@ -53,7 +53,7 @@ Content-Type: application/json
 
 ###
 
-### POST create reservation – 400 Bad Request (EndTime <= StartTime)
+### Utwórz rezerwację - EndTime wcześniejszy niż StartTime (400)
 POST {{baseUrl}}/api/reservations
 Content-Type: application/json
 
@@ -69,7 +69,7 @@ Content-Type: application/json
 
 ###
 
-### POST create reservation – 400 Bad Request (missing required fields)
+### Utwórz rezerwację - brak wymaganych pól (400)
 POST {{baseUrl}}/api/reservations
 Content-Type: application/json
 
@@ -82,7 +82,7 @@ Content-Type: application/json
 
 ###
 
-### POST create reservation – 404 Not Found (room does not exist)
+### Utwórz rezerwację - sala o podanym ID nie istnieje (404)
 POST {{baseUrl}}/api/reservations
 Content-Type: application/json
 
@@ -98,7 +98,7 @@ Content-Type: application/json
 
 ###
 
-### POST create reservation – 400 Bad Request (room is inactive)
+### Utwórz rezerwację - sala jest nieaktywna (400)
 POST {{baseUrl}}/api/reservations
 Content-Type: application/json
 
@@ -114,8 +114,8 @@ Content-Type: application/json
 
 ###
 
-### POST create reservation – 409 Conflict (time overlap with seed reservation id=1, room 1, tomorrow 09:00-11:00)
-### NOTE: run this after app starts fresh (seed data intact)
+### Utwórz rezerwację - nakładanie się godzin z istniejącą rezerwacją (409)
+### Uwaga: działa po świeżym starcie aplikacji (sala 1, jutro, 09:00-11:00 jest już zajęta)
 POST {{baseUrl}}/api/reservations
 Content-Type: application/json
 
@@ -131,7 +131,7 @@ Content-Type: application/json
 
 ###
 
-### PUT update reservation – 200 OK
+### Zaktualizuj rezerwację - pełna aktualizacja (200)
 PUT {{baseUrl}}/api/reservations/3
 Content-Type: application/json
 
@@ -147,7 +147,7 @@ Content-Type: application/json
 
 ###
 
-### PUT update reservation – 404 Not Found
+### Zaktualizuj rezerwację - rezerwacja nie istnieje (404)
 PUT {{baseUrl}}/api/reservations/999
 Content-Type: application/json
 
@@ -163,12 +163,12 @@ Content-Type: application/json
 
 ###
 
-### DELETE reservation – 204 No Content
+### Usuń rezerwację - usunięcie możliwe (204)
 DELETE {{baseUrl}}/api/reservations/5
 
 ###
 
-### DELETE reservation – 404 Not Found
+### Usuń rezerwację - rezerwacja nie istnieje (404)
 DELETE {{baseUrl}}/api/reservations/999
 
 ###

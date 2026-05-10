@@ -1,43 +1,43 @@
-### Base URL
+# Testy e2e - Sale (RoomsController)
 @baseUrl = http://localhost:5279
 
-### GET all rooms
+### Pobierz wszystkie sale
 GET {{baseUrl}}/api/rooms
 Accept: application/json
 
 ###
 
-### GET all rooms – filter by minCapacity + hasProjector + activeOnly
+### Filtruj sale - min. pojemność 20, z projektorem, tylko aktywne
 GET {{baseUrl}}/api/rooms?minCapacity=20&hasProjector=true&activeOnly=true
 Accept: application/json
 
 ###
 
-### GET rooms by building code (from route)
+### Pobierz sale z budynku A (parametr z trasy)
 GET {{baseUrl}}/api/rooms/building/A
 Accept: application/json
 
 ###
 
-### GET rooms by building code – non-existing building (returns empty list)
+### Pobierz sale z nieistniejącego budynku - oczekiwana pusta lista
 GET {{baseUrl}}/api/rooms/building/Z
 Accept: application/json
 
 ###
 
-### GET single room by id – 200 OK
+### Pobierz salę po ID - sala istnieje (200)
 GET {{baseUrl}}/api/rooms/1
 Accept: application/json
 
 ###
 
-### GET single room by id – 404 Not Found
+### Pobierz salę po ID - sala nie istnieje (404)
 GET {{baseUrl}}/api/rooms/999
 Accept: application/json
 
 ###
 
-### POST create room – 201 Created
+### Dodaj nową salę - dane poprawne (201)
 POST {{baseUrl}}/api/rooms
 Content-Type: application/json
 
@@ -52,7 +52,7 @@ Content-Type: application/json
 
 ###
 
-### POST create room – 400 Bad Request (missing required fields)
+### Dodaj nową salę - brak wymaganych pól i ujemna pojemność (400)
 POST {{baseUrl}}/api/rooms
 Content-Type: application/json
 
@@ -63,7 +63,7 @@ Content-Type: application/json
 
 ###
 
-### PUT update room – 200 OK
+### Zaktualizuj salę - pełna aktualizacja (200)
 PUT {{baseUrl}}/api/rooms/2
 Content-Type: application/json
 
@@ -78,7 +78,7 @@ Content-Type: application/json
 
 ###
 
-### PUT update room – 404 Not Found
+### Zaktualizuj salę - sala nie istnieje (404)
 PUT {{baseUrl}}/api/rooms/999
 Content-Type: application/json
 
@@ -93,18 +93,17 @@ Content-Type: application/json
 
 ###
 
-### DELETE room – 409 Conflict (room has future reservations)
+### Usuń salę - sala ma przyszłe rezerwacje, nie można usunąć (409)
 DELETE {{baseUrl}}/api/rooms/1
 
 ###
 
-### DELETE room – 204 No Content
-### (room 3 has only past reservations after seed – id 4 is in the past)
+### Usuń salę - brak przyszłych rezerwacji, usunięcie możliwe (204)
 DELETE {{baseUrl}}/api/rooms/3
 
 ###
 
-### DELETE room – 404 Not Found
+### Usuń salę - sala nie istnieje (404)
 DELETE {{baseUrl}}/api/rooms/999
 
 ###
