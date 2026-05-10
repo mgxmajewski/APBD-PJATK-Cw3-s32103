@@ -4,16 +4,27 @@ namespace APBD_PJATK_Cw3_s32103.Data;
 
 public static class AppData
 {
-    public static List<Room> Rooms { get; } = new()
+    public static List<Room> Rooms { get; } = SeedRooms();
+    public static List<Reservation> Reservations { get; } = SeedReservations();
+
+    public static void Reset()
     {
-        new Room { Id = 1, Name = "Sala A1",  BuildingCode = "A", Floor = 1, Capacity = 30, HasProjector = true,  IsActive = true  },
-        new Room { Id = 2, Name = "Sala A2",  BuildingCode = "A", Floor = 1, Capacity = 15, HasProjector = false, IsActive = true  },
-        new Room { Id = 3, Name = "Lab B101", BuildingCode = "B", Floor = 1, Capacity = 24, HasProjector = true,  IsActive = true  },
-        new Room { Id = 4, Name = "Sala B201", BuildingCode = "B", Floor = 2, Capacity = 20, HasProjector = false, IsActive = false },
-        new Room { Id = 5, Name = "Aula C",   BuildingCode = "C", Floor = 0, Capacity = 100, HasProjector = true,  IsActive = false }
+        Rooms.Clear();
+        Rooms.AddRange(SeedRooms());
+        Reservations.Clear();
+        Reservations.AddRange(SeedReservations());
+    }
+
+    private static List<Room> SeedRooms() => new()
+    {
+        new Room { Id = 1, Name = "Sala A1",   BuildingCode = "A", Floor = 1, Capacity = 30,  HasProjector = true,  IsActive = true  },
+        new Room { Id = 2, Name = "Sala A2",   BuildingCode = "A", Floor = 1, Capacity = 15,  HasProjector = false, IsActive = true  },
+        new Room { Id = 3, Name = "Lab B101",  BuildingCode = "B", Floor = 1, Capacity = 24,  HasProjector = true,  IsActive = true  },
+        new Room { Id = 4, Name = "Sala B201", BuildingCode = "B", Floor = 2, Capacity = 20,  HasProjector = false, IsActive = false },
+        new Room { Id = 5, Name = "Aula C",    BuildingCode = "C", Floor = 0, Capacity = 100, HasProjector = true,  IsActive = false }
     };
 
-    public static List<Reservation> Reservations { get; } = new()
+    private static List<Reservation> SeedReservations() => new()
     {
         new Reservation
         {
