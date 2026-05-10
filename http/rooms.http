@@ -1,5 +1,5 @@
 ### Base URL
-@baseUrl = http://localhost:5000
+@baseUrl = http://localhost:5279
 
 ### GET all rooms
 GET {{baseUrl}}/api/rooms
