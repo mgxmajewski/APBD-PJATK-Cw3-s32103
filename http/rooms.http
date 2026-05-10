@@ -1,0 +1,110 @@
+### Base URL
+@baseUrl = http://localhost:5000
+
+### GET all rooms
+GET {{baseUrl}}/api/rooms
+Accept: application/json
+
+###
+
+### GET all rooms – filter by minCapacity + hasProjector + activeOnly
+GET {{baseUrl}}/api/rooms?minCapacity=20&hasProjector=true&activeOnly=true
+Accept: application/json
+
+###
+
+### GET rooms by building code (from route)
+GET {{baseUrl}}/api/rooms/building/A
+Accept: application/json
+
+###
+
+### GET rooms by building code – non-existing building (returns empty list)
+GET {{baseUrl}}/api/rooms/building/Z
+Accept: application/json
+
+###
+
+### GET single room by id – 200 OK
+GET {{baseUrl}}/api/rooms/1
+Accept: application/json
+
+###
+
+### GET single room by id – 404 Not Found
+GET {{baseUrl}}/api/rooms/999
+Accept: application/json
+
+###
+
+### POST create room – 201 Created
+POST {{baseUrl}}/api/rooms
+Content-Type: application/json
+
+{
+  "name": "Lab 204",
+  "buildingCode": "B",
+  "floor": 2,
+  "capacity": 24,
+  "hasProjector": true,
+  "isActive": true
+}
+
+###
+
+### POST create room – 400 Bad Request (missing required fields)
+POST {{baseUrl}}/api/rooms
+Content-Type: application/json
+
+{
+  "floor": 2,
+  "capacity": -5
+}
+
+###
+
+### PUT update room – 200 OK
+PUT {{baseUrl}}/api/rooms/2
+Content-Type: application/json
+
+{
+  "name": "Sala A2 (updated)",
+  "buildingCode": "A",
+  "floor": 1,
+  "capacity": 18,
+  "hasProjector": true,
+  "isActive": true
+}
+
+###
+
+### PUT update room – 404 Not Found
+PUT {{baseUrl}}/api/rooms/999
+Content-Type: application/json
+
+{
+  "name": "Ghost Room",
+  "buildingCode": "X",
+  "floor": 0,
+  "capacity": 10,
+  "hasProjector": false,
+  "isActive": true
+}
+
+###
+
+### DELETE room – 409 Conflict (room has future reservations)
+DELETE {{baseUrl}}/api/rooms/1
+
+###
+
+### DELETE room – 204 No Content
+### (room 3 has only past reservations after seed – id 4 is in the past)
+DELETE {{baseUrl}}/api/rooms/3
+
+###
+
+### DELETE room – 404 Not Found
+DELETE {{baseUrl}}/api/rooms/999
+
+###
